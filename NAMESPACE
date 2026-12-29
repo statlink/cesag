@@ -1,0 +1,8 @@
+useDynLib(cesag, .registration = TRUE)
+importFrom(mclust, Mclust, mclustBIC)
+importFrom(Rcpp, evalCpp)
+importFrom(Rfast,colmeans, rowsums, colsums, eachrow)
+importFrom(stats, cutree, dist, hclust, kmeans, optim, optimize, plogis, pnorm,
+           qlogis, qnorm, rchisq, rnorm, runif)
+
+export(fit_mixture, select_mixture, em_control)

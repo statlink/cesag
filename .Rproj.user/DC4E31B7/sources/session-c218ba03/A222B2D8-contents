@@ -1,0 +1,30 @@
+Package: cesag
+Type: Package
+Title: Mixtures of Contaminated ESAG and Related Spherical
+        Distributions
+Version: 1.0
+Date: 2026-12-24
+Authors@R: c( person("Michail", "Tsagris", email = "mtsagris@uoc.gr", role = c("aut", "cre") ),
+              person("Aqi", "Dong", email = "DONGA2@erau.edu", role = c("aut", "cph") ),
+              person("Xuejian", "Li", email = "LIX16@erau.edu", role = "aut"),
+              person("Yang-Li", "Liao", "yanglliao@fcu.edu.tw", role = "ctb")
+Description: Model-based clustering of directional data on the sphere with
+    heavy tails or scatter. Finite mixtures of elliptically symmetric angular
+    Gaussian (ESAG), contaminated ESAG, Kent, contaminated Kent and spherical
+    elliptically symmetric projected Cauchy (SESPC) distributions, and ESAG
+    mixtures with a uniform noise component, are fitted by the EM algorithm.
+    The number of components and the model are chosen by BIC or ICL.
+    References: Paine P.J., Preston S.P., Tsagris M. and Wood A.T.A. (2018)
+    <doi:10.1007/s11222-017-9756-4>. Dong A. and Melnykov V. (2024)
+    <doi:10.1016/j.spl.2024.110058>.
+License: GPL (>= 2)
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Imports: mclust, parallel, Rcpp, stats
+LinkingTo: Rcpp
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: yes
+Packaged: 2026-12-24 14:10:23 UTC; root
+Author: Michail Tsagris [aut, cre]
+Maintainer: Michail Tsagris <mtsagris@uoc.gr>
