@@ -27,8 +27,8 @@ with_nested <- function(models) {
 # Standard deviation along the minor axis at high concentration. With data recorded to a known
 # precision, em_control(min_width = ) discards solutions with a component narrower than that.
 component_width <- function(theta, model) {
-  size <- sqrt( Rfast::rowsums(theta[, 1:3, drop = FALSE]^2) )
-  g <- sqrt( Rfast::rowsums(theta[, 4:5, drop = FALSE]^2) )
+  size <- sqrt( rowSums(theta[, 1:3, drop = FALSE]^2) )
+  g <- sqrt( rowSums(theta[, 4:5, drop = FALSE]^2) )
   if (model_info(model)$kent) return(1 / sqrt(size * (1 + RHO_MAX * tanh(g))))
   1 / (size * sqrt(sqrt(1 + g^2) + g))
 }

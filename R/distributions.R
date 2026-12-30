@@ -63,7 +63,7 @@ r_esag <- function(n, mu, gamma) {
   #z <- matrix(rnorm(3 * n), n) %*% chol( solve(esag_vinv(mu, gamma)) )
   #to_sphere(sweep(z, 2, mu, "+"))
   z <- rangen::Rnorm.mat(n, 3) %*% chol( solve(esag_vinv(mu, gamma)) )
-  to_sphere( Rfast::eachrow(2, mu, "+") )
+  to_sphere( Rfast::eachrow(z, mu, "+") )
 }
 
 r_sespc <- function(n, mu, gamma) {

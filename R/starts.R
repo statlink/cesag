@@ -2,11 +2,11 @@
 
 # Coordinates in the tangent plane at the mean direction (logarithm map).
 tangent_coordinates <- function(y) {
-  m <- Rfast::colmeans(y)
+  m <- colMeans(y)
   if (sqrt(sum(m^2)) <= 1e-3) m <- eigen(crossprod(y), symmetric = TRUE)$vectors[, 1]
   m <- m / sqrt(sum(m^2))
   uv <- y %*% tangent_axes(m)
-  r <- sqrt( Rfast::rowsums(uv^2) )
+  r <- sqrt( rowSums(uv^2) )
   r[r < 1e-12] <- 1
   acos(pmin(pmax(drop(y %*% m), -1), 1)) * uv / r
 }
@@ -16,7 +16,7 @@ gaussian_partition <- function(y, K) {
   mclustBIC <- mclust::mclustBIC    # Mclust() looks for it here
   models <- c("EII", "VII", "EEE", "VEE", "EVE", "VVE", "EEV", "VEV", "EVV", "VVV")
   x <- tangent_coordinates(y)
-  x <- sweep(x, 2, Rfast::colmeans(x))
+  x <- sweep(x, 2, colMeans(x))
   x <- x %*% eigen(crossprod(x), symmetric = TRUE)$vectors
   for (j in 1:2) if (x[which.max(abs(x[, j])), j] < 0) x[, j] <- -x[, j]
   fit <- suppressWarnings(mclust::Mclust(x, G = K, modelNames = models, verbose = FALSE))
@@ -46,7 +46,7 @@ random_partition <- function(y, K) {
 # TRUE if two partitions are equal up to the labels.
 same_partition <- function(a, b) {
   tab <- table(a, b) > 0
-  all( Rfast::rowsums(tab) == 1 ) && all( Rfast::colsums(tab) == 1 )
+  all( rowSums(tab) == 1 ) && all( colSums(tab) == 1 )
 }
 
 # Adds a partition into K clusters unless the list already has it.

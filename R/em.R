@@ -96,8 +96,8 @@ maximize_component <- function(x, y, w1, w2, law, alpha, maxit, reltol = 1e-8) {
 fit_component <- function(y, law) {
   law <- min(law, 2L)
   w <- rep(1, nrow(y))
-  m <- Rfast::colmeans(y)
-  if (!(sqrt(sum(m^2)) > 1e-12)) m <- 1e-6 * y[1, ]
+  m <- colMeans(y)
+  if ( !(sqrt(sum(m^2)) > 1e-12) ) m <- 1e-6 * y[1, ]
   rbar <- min(sqrt(sum(m^2)), 0.999)
   kappa <- max(rbar * (3 - rbar^2) / (1 - rbar^2), 1)
   x <- c((if (law == 2) kappa else sqrt(kappa)) * m / sqrt(sum(m^2)), 0, 0)
