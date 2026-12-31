@@ -60,16 +60,16 @@ kent_to_theta <- function(kappa, beta, G) {
 }
 
 r_esag <- function(n, mu, gamma) {
-  #z <- matrix(rnorm(3 * n), n) %*% chol( solve(esag_vinv(mu, gamma)) )
+  z <- matrix(rnorm(3 * n), n) %*% chol( solve(esag_vinv(mu, gamma)) )
   #to_sphere(sweep(z, 2, mu, "+"))
-  z <- rangen::Rnorm.mat(n, 3) %*% chol( solve(esag_vinv(mu, gamma)) )
+  #z <- rangen::Rnorm.mat(n, 3) %*% chol( solve(esag_vinv(mu, gamma)) )
   to_sphere( Rfast::eachrow(z, mu, "+") )
 }
 
 r_sespc <- function(n, mu, gamma) {
-  #z <- matrix(rnorm(3 * n), n) %*% chol(solve(esag_vinv(mu, gamma)))
+  z <- matrix(rnorm(3 * n), n) %*% chol(solve(esag_vinv(mu, gamma)))
   #to_sphere(sweep(z / sqrt(rchisq(n, 1)), 2, mu, "+"))
-  z <- rangen::Rnorm.mat(n, 3) %*% chol( solve(esag_vinv(mu, gamma)) )
+  #z <- rangen::Rnorm.mat(n, 3) %*% chol( solve(esag_vinv(mu, gamma)) )
   to_sphere( Rfast::eachrow( z / sqrt(rchisq(n, 1) ), mu, "+") )
 }
 

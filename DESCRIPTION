@@ -3,7 +3,7 @@ Type: Package
 Title: Mixtures of Contaminated ESAG and Related Spherical
         Distributions
 Version: 1.0
-Date: 2026-12-30
+Date: 2026-12-31
 Authors@R: c( person("Michail", "Tsagris", email = "mtsagris@uoc.gr", role = c("aut", "cre") ),
               person("Aqi", "Dong", email = "DONGA2@erau.edu", role = c("aut", "cph") ),
               person("Xuejian", "Li", email = "LIX16@erau.edu", role = "aut"),
@@ -20,11 +20,11 @@ Description: Model-based clustering of directional data on the sphere with
 License: GPL (>= 2)
 Encoding: UTF-8
 Depends: R (>= 3.5.0)
-Imports: mclust, parallel, rangen, Rcpp, Rfast, stats
+Imports: grDevices, mclust, parallel, rangen, Rcpp, Rfast, rgl, stats
 LinkingTo: Rcpp
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
 NeedsCompilation: yes
-Packaged: 2026-12-24 14:10:23 UTC; root
+Packaged: 2026-12-31 14:10:23 UTC; root
 Author: Michail Tsagris [aut, cre]
 Maintainer: Michail Tsagris <mtsagris@uoc.gr>

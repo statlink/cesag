@@ -1,9 +1,11 @@
 useDynLib(cesag, .registration = TRUE)
+importFrom(grDevices, rainbow)
 importFrom(mclust, Mclust, mclustBIC)
 importFrom(rangen, Rnorm.mat)
 importFrom(Rcpp, evalCpp)
 importFrom(Rfast, eachrow)
+importFrom(rgl, open3d, surface3d, lines3d, view3d, points3d, segments3d)
 importFrom(stats, cutree, dist, hclust, kmeans, optim, optimize, plogis, pnorm,
            qlogis, qnorm, rchisq, rnorm, runif)
 
-export(fit_mixture, select_mixture, em_control)
+export(fit_mixture, select_mixture, em_control, component_regions, plot_sphere)
